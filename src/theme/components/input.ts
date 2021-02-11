@@ -2,7 +2,7 @@ export default {
   variants: {
     outline: {
       field: {
-        bg: 'white',
+        bg: 'gray.50',
       },
     },
   },
