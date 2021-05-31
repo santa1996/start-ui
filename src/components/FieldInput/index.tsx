@@ -3,6 +3,7 @@ import React, { useEffect, useState } from 'react';
 import {
   Input,
   InputGroup,
+  InputProps,
   InputLeftElement,
   InputRightElement,
   Spinner,
@@ -13,9 +14,10 @@ import { RiEyeLine, RiEyeCloseLine } from 'react-icons/ri';
 
 import { FormGroup, FormGroupProps } from '@/components/FormGroup';
 
-export interface FieldInputProps extends FieldProps, FormGroupProps {
-  type?: string;
-  placeholder?: string;
+export interface FieldInputProps
+  extends FieldProps,
+    Omit<FormGroupProps, 'placeholder'>,
+    Pick<InputProps, 'type' | 'placeholder'> {
   size?: 'sm' | 'md' | 'lg';
 }
 
@@ -68,10 +70,9 @@ export const FieldInput = (props: FieldInputProps) => {
           value={value ?? ''}
           onChange={(e) => setValue(e.target.value)}
           onBlur={() => setIsTouched(true)}
-          aria-invalid={showError}
-          aria-describedby={!isValid ? `${id}-error` : null}
-          placeholder={placeholder}
+          placeholder={String(placeholder)}
         />
+
         {type === 'password' && (
           <InputLeftElement>
             <IconButton
@@ -85,6 +86,7 @@ export const FieldInput = (props: FieldInputProps) => {
             />
           </InputLeftElement>
         )}
+
         {(isTouched || isSubmitted) && isValidating && (
           <InputRightElement>
             <Spinner size="sm" flex="none" />
