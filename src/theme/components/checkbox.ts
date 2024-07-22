@@ -1,6 +1,11 @@
-import { defineStyleConfig } from '@chakra-ui/react';
+import { checkboxAnatomy } from '@chakra-ui/anatomy';
+import { createMultiStyleConfigHelpers } from '@chakra-ui/react';
 
-export const checkboxTheme = defineStyleConfig({
+const { defineMultiStyleConfig } = createMultiStyleConfigHelpers(
+  checkboxAnatomy.keys
+);
+
+export const checkboxTheme = defineMultiStyleConfig({
   defaultProps: {
     colorScheme: 'brand',
   },
